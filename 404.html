@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RestroElite</title>
+  <link rel="icon" href="icon-white.ico" type="image/x-icon" />
+</head>
+<body>
+  <script>
+    (function () {
+      var path = window.location.pathname;
+      var segments = path.split('/').filter(Boolean);
+      var isProjectPage = window.location.hostname.endsWith('github.io') && segments.length > 1;
+      var base = isProjectPage ? '/' + segments[0] + '/' : '/';
+      var route = isProjectPage ? '/' + segments.slice(1).join('/') : path;
+      sessionStorage.setItem('restroelite-route', route + window.location.search + window.location.hash);
+      window.location.replace(base);
+    }());
+  </script>
+</body>
+</html>
